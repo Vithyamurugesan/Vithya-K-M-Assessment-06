@@ -16,24 +16,28 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class Demoblaze {
 	public static void main(String[] args) {
 		WebDriver driver=new ChromeDriver();
+		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(15));
+		driver.get("https://www.demoblaze.com/");
 		driver.manage().window().maximize();
-		driver.get("https://demoblaze.com/");
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		
 		//Question 1
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("login2")));
 		driver.findElement(By.id("login2")).click();
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("loginusername")));
 		driver.findElement(By.id("loginusername")).sendKeys("vithyamurugesan");
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("loginpassword")));
 		driver.findElement(By.id("loginpassword")).sendKeys("1234");
-		driver.findElement(By.xpath("//button[text()='Log in']")).click();
-	     
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-		WebElement welcomeText = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("nameofuser")));
-		String welcome = welcomeText.getText();
-		if(welcome.equals("Welcome vithyamurugesan")) {
-			  System.out.println("Login Successful");
-		 } 
-		 else {
-			  System.out.println("Login Failed"); 
-		  }
+	    driver.findElement(By.xpath("//button[text()='Log in']")).click();
+	    
+	    WebElement welcome=wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("nameofuser")));
+        String welcometext=welcome.getText();
+        if(welcometext.equals("Welcome vithyamurugesan")) {
+        	System.out.println("Login sucessfull");
+        }
+        else {
+        	System.out.println("Login failed");
+        }
+        
 		 
 		
 		//Question 2 
@@ -52,9 +56,13 @@ public class Demoblaze {
 	      for(String name : itemset) {
 	          System.out.println(name);
 	      }
+	 
+	      WebElement nextBtn = wait.until(ExpectedConditions.elementToBeClickable(By.id("next2")));
+	      nextBtn.click();
+	      wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText("MacBook Pro")));
 	      WebElement macbook = driver.findElement(By.linkText("MacBook Pro"));
 	      JavascriptExecutor js = (JavascriptExecutor) driver;
-	      js.executeScript("arguments[0].scrollIntoView(true);", macbook);
+	      js.executeScript("window.scrollBy(0,500)");
 	      String productTitle = macbook.getText();
 	      System.out.println("Found Laptop: " + productTitle);
 
@@ -100,11 +108,9 @@ public class Demoblaze {
 	   } else {
 	       System.out.println("Order is Unsuccessful");
 	   }
+	   driver.quit();
 	   
-	   
-	   
-	
-		
+	   	
 	}
 }
 
