@@ -57,18 +57,18 @@ public class Demoblaze {
 	          System.out.println(name);
 	      }
 	 
-	      WebElement nextBtn = wait.until(ExpectedConditions.elementToBeClickable(By.id("next2")));
-	      nextBtn.click();
 	      wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText("MacBook Pro")));
 	      WebElement macbook = driver.findElement(By.linkText("MacBook Pro"));
+
 	      JavascriptExecutor js = (JavascriptExecutor) driver;
-	      js.executeScript("window.scrollBy(0,500)");
+	      js.executeScript("arguments[0].scrollIntoView(true);", macbook);
+
 	      String productTitle = macbook.getText();
 	      System.out.println("Found Laptop: " + productTitle);
 
 		
 	   //Question 3
-	   macbook.click();
+	   wait.until(ExpectedConditions.elementToBeClickable(By.linkText("MacBook Pro"))).click();
 	   wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[text()='Add to cart']"))).click();
 	   wait.until(ExpectedConditions.alertIsPresent());
 	   driver.switchTo().alert().accept();
